@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>{{ app_name }} | IT Support Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2 4.5 6.2v9.6L12 20l7.5-4.2V6.2L12 2Zm0 2.4 5.1 2.9-5.1 2.9-5.1-2.9L12 4.4Zm-5.5 4.7 4.5 2.5v5.2l-4.5-2.5V9.1Zm6.5 7.7v-5.2l4.5-2.5v5.2l-4.5 2.5Z"/></svg>
+        </div>
+        <div>
+          <strong>NovaCore</strong>
+          <span>AI Operations</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button class="nav-item active" type="button" data-view="workspace">
+          <span class="nav-icon">⌁</span>
+          <span>Assistant</span>
+        </button>
+        <button class="nav-item" type="button" data-view="documents">
+          <span class="nav-icon">▱</span>
+          <span>Knowledge</span>
+          <span class="nav-count">KB</span>
+        </button>
+        <button class="nav-item" type="button" data-view="activity">
+          <span class="nav-icon">↗</span>
+          <span>Activity</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card">
+          <div class="status-heading">
+            <span class="status-dot"></span>
+            <span>System status</span>
+          </div>
+          <strong id="healthStatus">Checking...</strong>
+          <div class="status-row"><span>Knowledge base</span><span>Connected</span></div>
+        </div>
+        <div class="profile">
+          <div class="avatar">A</div>
+          <div>
+            <strong>IT Employee</strong>
+            <span>Internal workspace</span>
+          </div>
+          <button type="button" aria-label="Profile menu">•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ENTERPRISE WORKSPACE</p>
+          <h1>IT Support Copilot</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="clearChat" class="ghost-button" type="button" title="Clear conversation">Clear chat</button>
+          <button id="openUpload" class="primary-button" type="button">
+            <span>＋</span> Upload knowledge
+          </button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="chat-column">
+          <div class="workflow-card">
+            <div class="workflow-header">
+              <div>
+                <span class="section-kicker">AGENTIC WORKFLOW</span>
+                <h2>Reasoning pipeline</h2>
+              </div>
+              <span id="workflowState" class="workflow-state idle"><i></i> Ready</span>
+            </div>
+            <div class="workflow">
+              <div class="workflow-step active" data-step="route">
+                <div class="step-number">01</div>
+                <div class="step-copy"><strong>Route</strong><span>Classify intent</span></div>
+              </div>
+              <div class="workflow-arrow">→</div>
+              <div class="workflow-step" data-step="retrieve">
+                <div class="step-number">02</div>
+                <div class="step-copy"><strong>Retrieve</strong><span>Search KB</span></div>
+              </div>
+              <div class="workflow-arrow">→</div>
+              <div class="workflow-step" data-step="grade">
+                <div class="step-number">03</div>
+                <div class="step-copy"><strong>Grade</strong><span>Verify evidence</span></div>
+              </div>
+              <div class="workflow-arrow">→</div>
+              <div class="workflow-step" data-step="generate">
+                <div class="step-number">04</div>
+                <div class="step-copy"><strong>Generate</strong><span>Grounded answer</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-card">
+            <div id="messages" class="messages" aria-live="polite">
+              <div class="welcome-message">
+                <div class="assistant-avatar">
+                  <svg viewBox="0 0 24 24"><path d="M12 3 4.8 7v10L12 21l7.2-4V7L12 3Zm0 2.2 5 2.3-5 2.3-5-2.3 5-2.3ZM7 9.3l4 1.8v6.1l-4-2.2V9.3Zm6 7.9v-6.1l4-1.8V15l-4 2.2Z"/></svg>
+                </div>
+                <div class="welcome-copy">
+                  <span>NOVACORE ASSISTANT</span>
+                  <h2>How can I help with your IT question?</h2>
+                  <p>I’ll search NovaCore’s private knowledge base first, verify the evidence, and cite my sources.</p>
+                  <div class="prompt-grid">
+                    <button type="button" class="prompt-button" data-prompt="How do I connect to the company VPN from home?">
+                      <span>VPN access</span><strong>Connect from home</strong>
+                    </button>
+                    <button type="button" class="prompt-button" data-prompt="How do I reset my password and set up MFA?">
+                      <span>Account security</span><strong>Reset password & MFA</strong>
+                    </button>
+                    <button type="button" class="prompt-button" data-prompt="How do I set up my new laptop?">
+                      <span>Device setup</span><strong>Configure new laptop</strong>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form id="chatForm" class="chat-composer">
+              <textarea id="questionInput" rows="1" maxlength="3000" placeholder="Ask about policies, devices, security, or IT support..." aria-label="Question"></textarea>
+              <button id="sendButton" type="submit" aria-label="Send message">
+                <svg viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+              </button>
+            </form>
+            <div class="composer-meta">
+              <span><i></i> Grounding enabled</span>
+              <span id="characterCount">0 / 3000</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="inspector">
+          <section class="inspector-section">
+            <div class="inspector-heading">
+              <h3>Sources</h3>
+              <span id="sourceCount" class="count-badge">0</span>
+            </div>
+            <div id="sourcesList" class="sources-list">
+              <div class="empty-state">
+                <div class="empty-icon">◇</div>
+                <p>Sources will appear after a response.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="inspector-section trace-section">
+            <div class="inspector-heading">
+              <h3>Agent trace</h3>
+              <button id="copyTrace" type="button" title="Copy trace">Copy</button>
+            </div>
+            <div id="traceList" class="trace-list">
+              <div class="trace-empty">Waiting for a question</div>
+            </div>
+          </section>
+
+          <section class="inspector-section query-section">
+            <div class="inspector-heading"><h3>Query details</h3></div>
+            <dl>
+              <div><dt>Route</dt><dd id="routeValue">—</dd></div>
+              <div><dt>Rewritten query</dt><dd id="rewrittenValue">—</dd></div>
+              <div><dt>Evidence source</dt><dd id="sourceValue">—</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <div id="uploadModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <button id="closeUpload" class="modal-close" type="button" aria-label="Close">×</button>
+      <div class="upload-icon">↑</div>
+      <p class="section-kicker">KNOWLEDGE INGESTION</p>
+      <h2 id="uploadTitle">Upload a document</h2>
+      <p class="modal-description">Add a company document to the private knowledge base.</p>
+      <form id="uploadForm">
+        <label class="drop-zone" id="dropZone">
+          <input id="fileInput" type="file" accept=".pdf,.txt,.md,.docx">
+          <div class="drop-zone-icon">＋</div>
+          <strong id="fileLabel">Choose a file</strong>
+          <span>PDF, TXT, MD or DOCX</span>
+        </label>
+        <label class="key-field">
+          <span>Admin API key</span>
+          <input id="adminKey" type="password" value="" placeholder="Enter admin key" autocomplete="off">
+        </label>
+        <button id="uploadButton" class="primary-button wide" type="submit">Index document</button>
+        <div id="uploadResult" class="upload-result"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
